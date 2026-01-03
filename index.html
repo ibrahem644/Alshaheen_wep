@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iChancy | Franklin & Golden Tree</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+        body { font-family: 'Cairo', sans-serif; background-color: #0b1120; color: white; margin: 0; overflow: hidden; }
+        
+        /* القائمة الجانبية */
+        .sidebar { width: 240px; height: 100vh; background-color: #111827; position: fixed; right: 0; top: 0; z-index: 50; border-left: 1px solid rgba(255,255,255,0.05); }
+        .main-content { margin-right: 240px; height: 100vh; display: flex; flex-direction: column; transition: all 0.3s; }
+        
+        .nav-item { padding: 14px 20px; display: flex; align-items: center; gap: 15px; color: #9ca3af; cursor: pointer; border-right: 3px solid transparent; transition: 0.2s; }
+        .nav-item:hover, .nav-item.active { background: linear-gradient(to left, rgba(34, 197, 94, 0.15), transparent); color: white; border-right-color: #10b981; }
+        
+        /* الأقسام */
+        .page-section { display: none; flex: 1; overflow-y: auto; }
+        .page-section.active { display: flex; flex-direction: column; }
+        
+        /* إطار اللعبة */
+        .game-iframe-container { width: 100%; height: 100%; border: none; background: #000; }
+
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main-content { margin-right: 0; }
+        }
+
+        /* كارت اللعبة */
+        .game-card { 
+            background: #1f2937; 
+            border-radius: 12px; 
+            overflow: hidden; 
+            cursor: pointer; 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+        }
+        .game-card:hover { transform: scale(1.05); border-color: #10b981; z-index: 10; }
+        
+        .game-thumbnail {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .play-overlay { 
+            position: absolute; 
+            inset: 0; 
+            background: rgba(0,0,0,0.6); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            opacity: 0; 
+            transition: 0.3s; 
+            backdrop-filter: blur(2px);
+        }
+        .game-card:hover .play-overlay { opacity: 1; }
+
+        .game-label {
+            background: #111827;
+            padding: 12px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- القائمة الجانبية -->
+    <aside class="sidebar hidden md:block">
+        <div class="p-8 text-2xl font-black text-emerald-500 italic text-center">
+            iCHANCY
+        </div>
+        <nav class="mt-4">
+            <div class="nav-item active" onclick="navigateTo('home')"><i class="fas fa-home"></i> الرئيسية</div>
+            <div class="nav-item" onclick="navigateTo('sports')"><i class="fas fa-volleyball-ball"></i> الرياضة</div>
+            <div class="nav-item" onclick="navigateTo('casino')"><i class="fas fa-dice"></i> كازينو مباشر</div>
+            <div class="nav-item" onclick="navigateTo('slots')"><i class="fas fa-gamepad"></i> سلوتس</div>
+            <div class="nav-item" onclick="navigateTo('profile')"><i class="fas fa-user"></i> حسابي</div>
+        </nav>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="main-content">
+        <!-- الرأس -->
+        <header class="flex justify-between items-center p-4 bg-gray-900 border-b border-white/5 z-40">
+            <div class="flex gap-4">
+                <button class="bg-emerald-600 px-6 py-2 rounded-lg font-bold hover:bg-emerald-500 transition shadow-lg shadow-emerald-900/20">إيداع</button>
+                <div class="bg-gray-800 px-4 py-2 rounded-lg flex items-center gap-2 border border-white/5">
+                    <span class="text-xs text-gray-400">الرصيد:</span>
+                    <span class="font-bold text-yellow-500">$1,250.00</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-gradient-to-tr from-emerald-600 to-green-400 rounded-full flex items-center justify-center font-bold text-white shadow-lg">U</div>
+            </div>
+        </header>
+
+        <!-- الأقسام -->
+        <div class="flex-1 flex flex-col relative">
+            
+            <!-- قسم الرئيسية -->
+            <section id="home-section" class="page-section active p-6">
+                <!-- البانر -->
+                <div class="bg-gradient-to-l from-emerald-900 to-gray-900 p-8 rounded-2xl mb-8 relative overflow-hidden border border-white/5">
+                    <div class="relative z-10">
+                        <h2 class="text-3xl font-black mb-2 uppercase">Pascal Gaming World</h2>
+                        <p class="text-gray-300">أفضل الألعاب الحصرية من باسكال جيمينج الآن في مكان واحد.</p>
+                    </div>
+                    <div class="absolute left-10 bottom-0 text-9xl opacity-10">🎮</div>
+                </div>
+
+                <h3 class="text-xl font-bold mb-6 flex items-center gap-3">
+                    <span class="w-1.5 h-6 bg-emerald-500 rounded-full"></span>
+                    ألعاب باسكال الأصلية
+                </h3>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                    
+                    <!-- كرت لعبة Franklin -->
+                    <div class="game-card" onclick="openGame('franklin')">
+                        <div class="game-thumbnail" style="background-image: url('https://api.pascalgaming.com/storage/games/268/logo.png'), linear-gradient(45deg, #064e3b, #022c22);">
+                            <div class="play-overlay">
+                                <i class="fas fa-play-circle text-5xl text-white"></i>
+                            </div>
+                        </div>
+                        <div class="game-label">
+                            <p class="font-bold text-sm">Franklin</p>
+                            <p class="text-[10px] text-emerald-500 font-bold uppercase">Pascal Gaming</p>
+                        </div>
+                    </div>
+
+                    <!-- كرت لعبة Golden Tree by Bonus -->
+                    <div class="game-card" onclick="openGame('goldentree')">
+                        <div class="game-thumbnail" style="background-image: url('https://api.pascalgaming.com/storage/games/210/logo.png'), linear-gradient(45deg, #78350f, #451a03);">
+                            <div class="play-overlay">
+                                <i class="fas fa-play-circle text-5xl text-white"></i>
+                            </div>
+                        </div>
+                        <div class="game-label">
+                            <p class="font-bold text-sm">Golden Tree</p>
+                            <p class="text-[10px] text-yellow-500 font-bold uppercase">Bonus Edition</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+
+            <!-- قسم مشغل الألعاب Iframe -->
+            <section id="game-player-section" class="page-section">
+                <div class="bg-black p-3 flex justify-between items-center border-b border-white/10">
+                    <div class="flex items-center gap-4">
+                        <button onclick="navigateTo('home')" class="text-gray-400 hover:text-white transition flex items-center gap-2 bg-gray-800 px-4 py-1.5 rounded-lg text-sm">
+                            <i class="fas fa-chevron-right"></i> إغلاق
+                        </button>
+                        <h4 id="game-title-display" class="text-sm font-bold text-emerald-500 border-r border-white/20 pr-4 mr-2">FRANKLIN</h4>
+                    </div>
+                    <div class="flex gap-4">
+                        <button onclick="reloadCurrentGame()" class="text-gray-500 hover:text-white"><i class="fas fa-sync-alt"></i></button>
+                    </div>
+                </div>
+                <iframe 
+                    id="game-iframe" 
+                    src="" 
+                    class="game-iframe-container"
+                    allow="autoplay; fullscreen"
+                ></iframe>
+            </section>
+
+        </div>
+    </div>
+
+    <script>
+        // روابط الألعاب
+        const GAMES = {
+            'franklin': {
+                name: 'FRANKLIN',
+                url: "https://pg.pascalgaming.com/launch?gameId=268&mode=real&partnerKey=9b0b0a92-f1a0-48e7-8fab-71b243140207&culture=en&token=token_155"
+            },
+            'goldentree': {
+                name: 'GOLDEN TREE BY BONUS',
+                url: "https://pg.pascalgaming.com/launch?gameId=210&mode=real&partnerKey=9b0b0a92-f1a0-48e7-8fab-71b243140207&culture=en&token=token_155"
+            }
+        };
+
+        let currentActiveGame = null;
+
+        function navigateTo(sectionId) {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(sectionId + '-section');
+            if(target) target.classList.add('active');
+
+            if(sectionId !== 'game-player') {
+                document.getElementById('game-iframe').src = "";
+                currentActiveGame = null;
+            }
+        }
+
+        function openGame(gameKey) {
+            const game = GAMES[gameKey];
+            if(!game) return;
+
+            currentActiveGame = gameKey;
+            document.getElementById('game-title-display').innerText = game.name;
+            navigateTo('game-player');
+            document.getElementById('game-iframe').src = game.url;
+        }
+
+        function reloadCurrentGame() {
+            if(currentActiveGame) {
+                document.getElementById('game-iframe').src = GAMES[currentActiveGame].url;
+            }
+        }
+    </script>
+</body>
+</html>
